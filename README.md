@@ -13,19 +13,19 @@ Use Fusion if you often go back and forth between these two models in a larger l
 
 You need Pi with [virtual model support](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/virtual-models.md) and access to both models through `openai-codex`. Tested on Pi 1.10.0.
 
-Unpack the source into a folder you plan to keep. Open a terminal there and run this once.
-
 ```sh
-pi install .
+pi install git:github.com/unclejobs-ai/pi-fusion
 ```
 
-Start Pi normally. Press **Ctrl+L**, search for **Fusion** (`ss/fusion`) and press **Enter**. If the picker says **scoped**, press **Tab** to see all models first.
+Start Pi normally. Press **Ctrl+L**. If the picker says **scoped**, press **Tab** to see all models. Search for **Fusion** (`ss/fusion`) and press **Enter**.
 
 - **Shift+Tab** changes the model for your next prompt. Check the footer after a reply to see which model answered.
 - **Ctrl+L** lets you leave Fusion by choosing another model.
 - To start future sessions in Fusion, press **Ctrl+S** on Fusion in the picker instead of Enter. This changes Pi's default and can add Fusion to a saved model list.
 
-To uninstall, switch back to your preferred default first if you saved Fusion. Run `pi remove .` from the install folder before moving or deleting it.
+To uninstall, restore your preferred default first if you saved Fusion. Then run `pi remove git:github.com/unclejobs-ai/pi-fusion`.
+
+**Installing from a ZIP?** Unpack it into a folder you plan to keep and run `pi install .` inside the folder containing `package.json`. Use `pi remove .` from that same folder to uninstall.
 
 ## Before and after
 

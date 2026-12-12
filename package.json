@@ -3,6 +3,15 @@
   "version": "0.1.1",
   "description": "Switch between Codex Astra and Sol with Pi's thinking level shortcut. Keep your model list.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unclejobs-ai/pi-fusion.git"
+  },
+  "homepage": "https://github.com/unclejobs-ai/pi-fusion#readme",
+  "bugs": "https://github.com/unclejobs-ai/pi-fusion/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "keywords": [
     "pi-package",
