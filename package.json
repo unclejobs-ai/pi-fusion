@@ -1,0 +1,29 @@
+{
+  "name": "@unclejobs/pi-fusion",
+  "version": "0.1.1",
+  "description": "Switch between Codex Astra and Sol with Pi's thinking level shortcut. Keep your model list.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "codex"
+  ],
+  "files": [
+    "index.ts",
+    "fusion.test.mjs",
+    "benchmark/README.md",
+    "benchmark/requests.csv"
+  ],
+  "scripts": {
+    "test": "node --test fusion.test.mjs"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
