@@ -1,29 +1,43 @@
 # Fusion for Pi
 
+[![npm version](https://img.shields.io/npm/v/@unclejobs/pi-fusion?style=flat-square)](https://www.npmjs.com/package/@unclejobs/pi-fusion)
+[![Pi Package Gallery](https://img.shields.io/badge/pi.dev-packages-58a6ff?style=flat-square)](https://pi.dev/packages/@unclejobs/pi-fusion)
+[![License: MIT](https://img.shields.io/badge/license-MIT-8b949e?style=flat-square)](LICENSE)
+
 Press **Shift+Tab** to switch between two Codex models while keeping your usual [Pi](https://pi.dev/) model list.
 
 | Thinking level | Model for the next prompt |
 | --- | --- |
-| **High** | GPT-6.3 Astra |
-| **Medium** | GPT-6.2 Sol |
+| **High** | GPT-6.3 Astra (`openai-codex/gpt-6.3-astra`) |
+| **Medium** | GPT-6.2 Sol (`openai-codex/gpt-6.2-sol`) |
 
-Use Fusion if you often go back and forth between these two models in a larger list. If you already cycle through just these two with their levels saved, **Ctrl+P** is equally short.
+Use Fusion if you often go back and forth between these two models inside a larger model list. If you already cycle through just these two with their levels saved, **Ctrl+P** is equally short.
 
 ## Install once
 
-You need Pi with [virtual model support](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/virtual-models.md) and access to both models through `openai-codex`. Tested on Pi 1.10.0.
+Requires Pi 1.10.0+ with [virtual model support](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/virtual-models.md) and access to both models through `openai-codex`.
 
 ```sh
+# Fastest (recommended — npm & Pi package gallery)
+pi install npm:@unclejobs/pi-fusion
+
+# Or directly from GitHub
 pi install git:github.com/unclejobs-ai/pi-fusion
 ```
 
-Start Pi normally. Press **Ctrl+L**. If the picker says **scoped**, press **Tab** to see all models. Search for **Fusion** (`ss/fusion`) and press **Enter**.
+## 60-second setup
 
-- **Shift+Tab** changes the model for your next prompt. Check the footer after a reply to see which model answered.
-- **Ctrl+L** lets you leave Fusion by choosing another model.
-- To start future sessions in Fusion, press **Ctrl+S** on Fusion in the picker instead of Enter. This changes Pi's default and can add Fusion to a saved model list.
+1. Start Pi normally and press **Ctrl+L**. (If the picker says **scoped**, press **Tab** to show all models.)
+2. Search for **Fusion** (`ss/fusion`) and press **Enter** (or **Ctrl+S** to save Fusion as your default for future sessions).
+3. Press **Shift+Tab** anytime to switch the next prompt between **High** (Astra) and **Medium** (Sol). Check the footer after a reply to confirm which model answered.
+4. Press **Ctrl+L** anytime to leave Fusion and pick any other model in your list.
 
-To uninstall, restore your preferred default first if you saved Fusion. Then run `pi remove git:github.com/unclejobs-ai/pi-fusion`.
+To uninstall, restore your preferred default first if you saved Fusion, then run:
+
+```sh
+pi remove npm:@unclejobs/pi-fusion
+# or: pi remove git:github.com/unclejobs-ai/pi-fusion
+```
 
 **Installing from a ZIP?** Unpack it into a folder you plan to keep and run `pi install .` inside the folder containing `package.json`. Use `pi remove .` from that same folder to uninstall.
 
@@ -54,12 +68,14 @@ The two-model cycle had the shortest total time. Fusion saved selection steps in
 
 ## How it works
 
-[The extension](index.ts) registers one entry in Pi's model picker. Each new prompt goes to one model. Tool follow-ups and Pi retries stay on the model that started the request. A missing model produces an error. Fusion adds no commands, tools, classifier, background requests or fallback loop.
+[The extension](index.ts) (25 lines, zero dependencies) registers one entry in Pi's model picker. Each new prompt goes to one model. Tool follow-ups and Pi retries stay on the model that started the request. A missing model produces an explicit error. Fusion adds no commands, tools, classifier, background requests or fallback loop.
 
-Switching models can lose prompt cache reuse. Keep related work on one level when reuse matters. Before the first reply, Pi may show unknown or zero context limits.
+### FAQ & caveats
 
-The package name is `@unclejobs/pi-fusion`. The [leblancfg](https://github.com/leblancfg/pi-fusion) and [synthetic-recon](https://github.com/synthetic-recon/pi-fusion) projects with similar names ask several models for answers.
+- **Prompt cache reuse:** Switching models mid-conversation can drop prompt-cache reuse. Keep tightly coupled turns on one level when cache hits matter. Before the first reply, Pi may show unknown or zero context limits.
+- **Custom model pairs?** `0.1.x` intentionally hardcodes `openai-codex/gpt-6.3-astra` and `openai-codex/gpt-6.2-sol` to keep zero config. Want custom pairs in `0.2.0`? [Open an issue](https://github.com/unclejobs-ai/pi-fusion/issues).
+- **Name disambiguation:** Published as `@unclejobs/pi-fusion` ([Pi gallery](https://pi.dev/packages/@unclejobs/pi-fusion)). The [leblancfg](https://github.com/leblancfg/pi-fusion) and [synthetic-recon](https://github.com/synthetic-recon/pi-fusion) projects with similar names query multiple models per prompt.
 
 ## Development
 
-Run `npm test` with Node.js 24. The tests run offline without installing dependencies. [MIT license](LICENSE).
+Run `npm test` with Node.js 24. Tests run offline with zero dependencies. [MIT license](LICENSE).
